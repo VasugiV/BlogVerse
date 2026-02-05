@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlogVerse | Versatile Blogging Platform</title>
+
+    <!-- SEO -->
+    <meta name="description" content="BlogVerse is a modern blogging platform to create, share, and explore ideas." />
+
+    <!-- Font Awesome (for icons) -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- =======================
+         CSS STARTS HERE
+    ======================== -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(240,244,248,0.9), rgba(217,226,236,0.9)),
+                url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1920&q=80")
+                no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        header,
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav h1 {
+            color: #007bff;
+            margin: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li button {
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #007bff;
+            cursor: pointer;
+        }
+
+        nav ul li button:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        .section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        form {
+            max-width: 600px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            margin: 8px 0 15px;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .post {
+            background: #f9f9f9;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #007bff;
+        }
+
+        .post img {
+            max-width: 100%;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+
+        .comment {
+            margin-left: 20px;
+            margin-top: 8px;
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .profile {
+            text-align: center;
+        }
+
+        .profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #007bff;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <h1 class="logo">BlogVerse</h1>
+        <ul class="nav-links">
+            <li><button data-section="home">Home</button></li>
+            <li><button data-section="login">Login / Register</button></li>
+            <li><button data-section="create">Create Post</button></li>
+            <li><button data-section="posts">View Posts</button></li>
+            <li><button data-section="profile">Profile</button></li>
+            <li><button id="logoutBtn">Logout</button></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section id="home" class="section active">
+        <h2>Welcome to BlogVerse</h2>
+        <p>Empower your voice with our versatile blogging platform.</p>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Blogging">
+    </section>
+
+    <section id="login" class="section">
+        <h2>Login or Register</h2>
+        <label>Username</label>
+        <input id="username" type="text">
+        <label>Password</label>
+        <input id="password" type="password">
+        <button id="loginBtn">Login</button>
+        <button id="registerBtn">Register</button>
+    </section>
+
+    <section id="create" class="section">
+        <h2>Create New Post</h2>
+        <form id="postForm">
+            <input id="postTitle" placeholder="Title">
+            <textarea id="postContent" placeholder="Content"></textarea>
+            <input id="postImage" placeholder="Image URL">
+            <input id="postTags" placeholder="Tags (comma separated)">
+            <button type="submit">Publish</button>
+        </form>
+    </section>
+
+    <section id="posts" class="section">
+        <h2>All Posts</h2>
+        <input id="search" placeholder="Search posts">
+        <div id="postsList"></div>
+    </section>
+
+    <section id="profile" class="section">
+        <h2>Your Profile</h2>
+        <p id="profileUsername"></p>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2023 BlogVerse</p>
+</footer>
+
+<!-- =======================
+     JAVASCRIPT STARTS HERE
+======================== -->
+<script>
+    let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+    document.querySelectorAll("[data-section]").forEach(btn => {
+        btn.onclick = () => showSection(btn.dataset.section);
+    });
+
+    document.getElementById("logoutBtn").onclick = logout;
+    document.getElementById("loginBtn").onclick = login;
+    document.getElementById("registerBtn").onclick = register;
+
+    function showSection(id) {
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        if (id === "posts") loadPosts();
+        if (id === "profile") loadProfile();
+    }
+
+    function register() {
+        const u = username.value.trim();
+        const p = password.value.trim();
+        if (!u || !p) return alert("Fill all fields");
+        if (users.some(x => x.username === u)) return alert("User exists");
+        users.push({ username: u, password: p });
+        localStorage.setItem("users", JSON.stringify(users));
+        alert("Registered successfully");
+    }
+
+    function login() {
+        const u = username.value.trim();
+        const p = password.value.trim();
+        const user = users.find(x => x.username === u && x.password === p);
+        if (!user) return alert("Invalid login");
+        currentUser = user;
+        localStorage.setItem("currentUser", JSON.stringify(user));
+        showSection("home");
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem("currentUser");
+        showSection("home");
+    }
+
+    postForm.onsubmit = e => {
+        e.preventDefault();
+        if (!currentUser) return alert("Login first");
+        const post = {
+            id: Date.now(),
+            title: postTitle.value,
+            content: postContent.value,
+            image: postImage.value,
+            tags: postTags.value.split(","),
+            author: currentUser.username,
+            likes: 0,
+            comments: []
+        };
+        posts.unshift(post);
+        localStorage.setItem("posts", JSON.stringify(posts));
+        postForm.reset();
+        showSection("posts");
+    };
+
+    function loadPosts() {
+        postsList.innerHTML = "";
+        posts.forEach(p => {
+            postsList.innerHTML += `
+                <div class="post">
+                    <h3>${p.title}</h3>
+                    <p>${p.content}</p>
+                    ${p.image ? `<img src="${p.image}">` : ""}
+                </div>`;
+        });
+    }
+
+    function loadProfile() {
+        profileUsername.textContent = currentUser
+            ? currentUser.username
+            : "Not logged in";
+    }
+</script>
+
+</body>
+</html>
